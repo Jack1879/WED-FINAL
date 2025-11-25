@@ -1,0 +1,101 @@
+/* Mantener todo tu estilo original */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #1a1a2e;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 26px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+section {
+    max-width: 700px;
+    margin: 35px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+}
+
+h2 {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: 800;
+    border-left: 8px solid;
+    padding-left: 10px;
+}
+
+.titulo-astro { border-color: #ffffff; color: white; }
+.titulo-medio { border-color: rgb(0, 0, 0); color: rgb(0, 0, 0); }
+.titulo-salud { border-color: #7b2cbf; color: #7b2cbf; }
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+ul a {
+    display: block;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.astro a   { background: #0f3460; }
+.astro a:hover {
+    background: #1a4a80;
+    transform: scale(1.03);
+}
+
+.medio a   { background: #2d6a4f; }
+.medio a:hover {
+    background: #1b4332;
+    transform: scale(1.03);
+}
+
+.salud a   { background: #7b2cbf; }
+.salud a:hover {
+    background: #5a189a;
+    transform: scale(1.03);
+}
+
+
+.astro-section {
+    background-image: url("universo.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.medio-section {
+    background-image: url("bosque.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.salud-section {
+    background-image: url("hospital.png");
+    background-size: cover;
+    background-position: center;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 30px;
+}

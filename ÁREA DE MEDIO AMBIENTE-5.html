@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niveles del Río (alerta si > 3 m)</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        padding-top: 40px;
+    }
+
+    section {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        width: 330px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    input {
+        padding: 8px;
+        width: 85%;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin: 6px 0;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #0078ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #005fcc;
+    }
+
+    .output {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+        white-space: pre-line;
+    }
+</style>
+</head>
+<body>
+<section id="e5">
+<h3>Monitoreo del Río</h3>
+<p>Ingresa niveles del río. Escribe "no" para terminar.</p>
+<input id="river" placeholder="Nivel en metros o 'no'">
+<button onclick="ej5()">Ingresar</button>
+<div class="output" id="out5"></div>
+</section>
+<script>
+let niveles = [];
+function ej5() {
+    let entrada = document.getElementById("river").value.trim();
+    let output = document.getElementById("out5");
+
+    if (entrada.toLowerCase() !== "no") {
+        let n = parseFloat(entrada);
+        if (!isNaN(n)) niveles.push(n);
+    }
+
+    document.getElementById("river").value = "";
+
+    let texto = "Niveles registrados: " + niveles.join(", ");
+
+    if (niveles.some(v => v > 3)) {
+        texto += "\nAlerta: el río superó 3 m.";
+    }
+
+    output.innerText = texto;
+}
+</script>
+</body>
+</html>

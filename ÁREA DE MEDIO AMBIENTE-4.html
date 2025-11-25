@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clasificación de Residuos</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        padding-top: 40px;
+    }
+
+    section {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        width: 330px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    input {
+        padding: 8px;
+        width: 85%;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin: 6px 0;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #0078ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #005fcc;
+    }
+
+    .output {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+<section id="e4">
+<h3>Tipo de Residuo</h3>
+<p>1 = Orgánico, 2 = Plástico, 3 = Papel/Cartón, 4 = Vidrio</p>
+<input type="number" id="res" placeholder="Código (1-4)">
+<button onclick="ej4()">Clasificar</button>
+<div class="output" id="out4"></div>
+</section>
+<script>
+function ej4() {
+    let c = parseInt(document.getElementById("res").value);
+    let r = "";
+    switch (c) {
+        case 1: r = "Orgánico"; break;
+        case 2: r = "Plástico"; break;
+        case 3: r = "Papel/Cartón"; break;
+        case 4: r = "Vidrio"; break;
+        default: r = "Código inválido";
+    }
+    document.getElementById("out4").innerText = "Residuo: " + r;
+}
+</script>
+</body>
+</html>

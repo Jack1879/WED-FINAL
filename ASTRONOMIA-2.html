@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promedio de distancias</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        padding-top: 40px;
+    }
+    section {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        width: 330px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+    input {
+        padding: 8px;
+        width: 85%;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin: 6px 0;
+        font-size: 16px;
+    }
+    button {
+        padding: 10px 20px;
+        background: #0078ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+    button:hover {
+        background: #005fcc;
+    }
+    .output {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+        min-height: 24px;
+    }
+</style>
+</head>
+<body>
+<section id="e2">
+<h3>Registrar distancias de planetas</h3>
+<input type="number" id="numPlanetas" placeholder="Cantidad de distancias">
+<button onclick="ej2_init()">Registrar</button>
+<div id="distInputs"></div>
+<button onclick="ej2_prom()">Calcular Promedio</button>
+<div class="output" id="out2"></div>
+</section>
+<script>
+let nPlan = 0;
+function ej2_init() {
+    nPlan = parseInt(document.getElementById("numPlanetas").value);
+    let box = document.getElementById("distInputs");
+    box.innerHTML = "";
+    for (let i = 0; i < nPlan; i++) {
+        box.innerHTML += `<input id='dist${i}' placeholder='Distancia ${i+1} (millones km)'><br>`;
+    }
+}
+function ej2_prom() {
+    let total = 0;
+    for (let i = 0; i < nPlan; i++) {
+        total += parseFloat(document.getElementById(`dist${i}`).value);
+    }
+    document.getElementById("out2").innerText = "Promedio: " + (total / nPlan).toFixed(2) + " millones de km";
+}
+</script>
+</body>
+</html>

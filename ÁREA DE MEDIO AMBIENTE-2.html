@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promedio de Niveles de Ruido</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        padding-top: 40px;
+    }
+
+    section {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        width: 330px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    input {
+        padding: 8px;
+        width: 85%;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin: 6px 0;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #0078ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #005fcc;
+    }
+
+    .output {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+<section id="e2">
+<h3>Ruido Ambiental</h3>
+<input type="number" id="nMed" placeholder="Cantidad de mediciones">
+<button onclick="ej2_init()">Establecer</button>
+<div id="ruidoInputs"></div>
+<button onclick="ej2_calc()">Calcular Promedio</button>
+<div class="output" id="out2"></div>
+</section>
+
+<script>
+let totalR = 0;
+
+function ej2_init() {
+    totalR = parseInt(document.getElementById("nMed").value);
+    let cont = document.getElementById("ruidoInputs");
+    cont.innerHTML = "";
+
+    for (let i = 0; i < totalR; i++) {
+        cont.innerHTML += `<input id="r${i}" type="number" placeholder="dB ${i+1}"><br>`;
+    }
+}
+
+function ej2_calc() {
+    let suma = 0;
+
+    for (let i = 0; i < totalR; i++) {
+        let valor = document.getElementById(`r${i}`).value;
+
+        if (valor === "" || isNaN(parseFloat(valor))) {
+            document.getElementById("out2").innerText =
+            "Error: completa todas las mediciones.";
+            return;
+        }
+
+        suma += parseFloat(valor);
+    }
+
+    document.getElementById("out2").innerText =
+        "Promedio de ruido: " + (suma / totalR).toFixed(2) + " dB";
+}
+</script>
+
+</body>
+</html>

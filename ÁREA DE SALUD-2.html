@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promedio de Temperaturas de Pacientes</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    section {
+        background: white;
+        padding: 20px;
+        width: 350px;
+        margin: auto;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        margin: 6px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    button {
+        background: #0066cc;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 10px;
+    }
+    button:hover {
+        background: #0052a3;
+    }
+    .output {
+        margin-top: 15px;
+        background: #eaf4ff;
+        padding: 10px;
+        border-left: 4px solid #0066cc;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+<section id="e2">
+<h3> Temperaturas de Pacientes </h3>
+<input type="number" id="numPac" placeholder="Número de pacientes">
+<button onclick="ej2_init()">Registrar</button>
+<div id="tempInputs"></div>
+<button onclick="ej2_calc()">Calcular Promedio</button>
+<div class="output" id="out2"></div>
+</section>
+<script>
+let numP = 0;
+function ej2_init() {
+    numP = parseInt(document.getElementById("numPac").value);
+    let cont = document.getElementById("tempInputs");
+    cont.innerHTML = "";
+    for (let i = 0; i < numP; i++) {
+        cont.innerHTML += `<input id="tp${i}" placeholder="Temp paciente ${i+1}"><br>`;
+    }
+}
+function ej2_calc() {
+    let suma = 0;
+    for (let i = 0; i < numP; i++) {
+        suma += parseFloat(document.getElementById(`tp${i}`).value);
+    }
+    document.getElementById("out2").innerText =
+        "Promedio: " + (suma / numP).toFixed(2) + "°C";
+}
+</script>
+</body>
+</html>
